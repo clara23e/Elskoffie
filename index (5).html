@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Els Koffie, Arcawinangun Purwokerto</title>
+<meta name="description" content="Els Koffie di Jl. Prof. Dr. Suharso No.2, Purwokerto Timur. Kopi, sarapan, pasta, dan pastry dalam ruang hangat untuk WFC, belajar, dan berkumpul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2ED;--panel:#FAF9F6;--ink:#1A1D1B;--soft:#555B56;--warm:#A85A32;--line:rgba(26,29,27,.12);--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.14;max-width:19ch}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.2;max-width:22ch}
+p{color:var(--soft);max-width:60ch}
+p+p{margin-top:14px}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--warm);transform:scaleX(0);transform-origin:left;z-index:30}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:16px}
+.logo{font:600 1.15rem/1 ui-monospace,'Courier New',monospace;text-decoration:none}
+.links{display:flex;gap:28px;font-size:.9rem;font-weight:500}
+.links a{text-decoration:none}
+.links a:hover{color:var(--warm)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1px solid var(--ink);border-radius:6px;font-weight:600;font-size:.92rem;text-decoration:none;transition:background .25s,color .25s}
+.btn.solid{background:var(--ink);color:var(--panel)}
+.btn:hover{background:var(--warm);border-color:var(--warm);color:#fff}
+
+.frame{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.ph{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#e3e1da}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.wide{aspect-ratio:5/4}
+.ph.fail::after{content:"Foto belum tersedia";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:.85rem}
+.ph.fail img{display:none}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(48px,8vw,104px)}
+.hero p{margin-top:24px;font-size:1.05rem}
+section{padding-block:clamp(56px,8vw,112px)}
+.space{background:var(--panel);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.split h2{margin-bottom:22px}
+.moments{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin-top:12px}
+.moments div{padding:22px 28px 0 0}
+.moments h3{font-size:1.35rem;margin-bottom:6px}
+.moments p{font-size:.93rem}
+.pair{background:var(--ink);color:var(--panel)}
+.pair p{color:#c9ccc7}
+.pair .frame{background:#252926;border-color:rgba(250,249,246,.14)}
+.pair .btn{border-color:var(--panel);margin-top:30px}
+
+.menuhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.menuhead p{margin-top:14px}
+.menu{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tabs button{font:500 .95rem 'Plus Jakarta Sans',sans-serif;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:17px 14px;cursor:pointer;color:var(--soft);transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--panel)}
+.tray{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,4vw,44px);min-width:0}
+.tray [role=tabpanel]{animation:in .4s ease}
+.tray [hidden]{display:none}
+.tray p{font-size:.95rem}
+.tray ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:24px}
+.tray li{font:400 1.25rem/1.35 var(--serif);padding:16px 0;border-top:1px solid var(--line)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+.visit address{font-style:normal;font:300 clamp(1.3rem,2.4vw,1.8rem)/1.5 var(--serif);margin:26px 0;max-width:30ch}
+footer{border-top:1px solid var(--line);padding:32px 0 calc(100px + env(safe-area-inset-bottom,0px));font-size:.88rem}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--warm);color:#fff;display:grid;place-items:center;z-index:25;box-shadow:0 6px 20px rgba(26,29,27,.25)}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.show{opacity:1;transform:none}
+
+@media(max-width:820px){
+.links{display:none}
+.hero,.split,.menu,.moments{grid-template-columns:1fr}
+.tabs{flex-direction:row;overflow-x:auto;gap:8px;border:0;padding-bottom:6px;min-width:0}
+.tabs button{white-space:nowrap;border:1px solid var(--line);border-radius:6px;padding:11px 16px}
+.menu{gap:16px}
+.menu>*{min-width:0}
+.moments div{padding-right:0}
+}
+@media(max-width:520px){.tray ul{grid-template-columns:1fr}.btns .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <nav class="wrap" aria-label="Utama">
+    <a class="logo" href="#top">els koffie</a>
+    <div class="links">
+      <a href="#ruang">Ruang</a><a href="#pairing">Pairing</a><a href="#menu">Menu</a><a href="#kunjungi">Kunjungi</a>
+    </div>
+    <a class="btn" href="https://online.fliphtml5.com/okulp/igte/#p=16" target="_blank" rel="noopener">Katalog menu</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Secangkir kopi, dan waktu yang boleh berjalan pelan</h1>
+      <p>Els Koffie adalah ruang modern-monokrom yang hangat di Arcawinangun, Purwokerto Timur. Datanglah untuk menyelesaikan pekerjaan, membuka catatan kuliah, atau sekadar duduk lebih lama bersama teman.</p>
+      <div class="btns">
+        <a class="btn solid" href="#menu">Lihat menu</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Els+Koffie+Jl.+Prof.+Dr.+Suharso+No.2+Arcawinangun+Purwokerto" target="_blank" rel="noopener">Buka Google Maps</a>
+      </div>
+    </div>
+    <div class="frame"><div class="ph"><img src="[FOTO_CUPS_ELSKOFFIE]" alt="Tiga cangkir kuning bertumpuk berisi kopi di atas nampan logam Els Koffie" fetchpriority="high"></div></div>
+  </div>
+
+  <section class="space" id="ruang">
+    <div class="wrap split">
+      <div class="frame reveal"><div class="ph"><img src="[FOTO_TERRACE_ELSKOFFIE]" alt="Meja teras Els Koffie dengan hidangan, kursi hitam, dan tanaman hijau" loading="lazy"></div></div>
+      <div class="reveal">
+        <h2>Lega untuk bekerja, teduh untuk berlama-lama</h2>
+        <p>Garis yang bersih, warna yang tenang, dan sentuhan tanaman hijau membuat ruang ini terasa ringan sejak Anda duduk. Pilihan area duduknya lega, sehingga Anda bisa memilih sudut yang paling cocok dengan suasana hati.</p>
+        <p>Satu meja bisa menjadi tempat mengetik yang fokus di awal hari, lalu berubah jadi tempat bertukar cerita ketika teman-teman datang. Tidak perlu terburu-buru menentukan mana yang lebih dulu.</p>
+      </div>
+      <div class="moments reveal">
+        <div><h3>WFC dan nugas</h3><p>Buka laptop, pesan kopi, dan biarkan suasana monokrom membantu Anda tetap fokus. Jeda sebentar bisa diisi dengan camilan.</p></div>
+        <div><h3>Bersantai</h3><p>Bawa buku atau cukup bawa diri sendiri. Hijau di sekitar meja menjadi teman yang pas untuk menarik napas.</p></div>
+        <div><h3>Berkumpul</h3><p>Ajak teman atau keluarga berbagi Els Platter di tengah meja. Obrolan biasanya mengalir dengan sendirinya.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair" id="pairing">
+    <div class="wrap split">
+      <div class="reveal">
+        <h2>Pastry hangat di piring, kopi favorit di sebelahnya</h2>
+        <p>Pilih croissant atau pastry yang menggoda mata, lalu pasangkan dengan caffè latte yang lembut atau americano yang tegas. Keduanya sederhana, tetapi cukup untuk membuat jeda terasa istimewa.</p>
+        <p>Kalau perut minta lebih, lanjutkan ke sarapan, rice bowl, atau pasta. Satu kunjungan bisa merangkum pagi yang santai sampai makan yang mengenyangkan.</p>
+        <a class="btn" href="#kunjungi">Rencanakan kunjungan</a>
+      </div>
+      <div class="frame reveal"><div class="ph"><img src="[FOTO_PASTRY_ELSKOFFIE]" alt="Pilihan pastry, latte, dan minuman Els Koffie di meja gelap" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="menuhead reveal">
+        <div>
+          <h2>Menu untuk setiap jeda</h2>
+          <p>Dari espresso yang ringkas sampai hidangan utama yang mengenyangkan, pilih sesuai selera dan waktu yang Anda punya.</p>
+        </div>
+        <a class="btn solid" href="https://online.fliphtml5.com/okulp/igte/#p=16" target="_blank" rel="noopener">Buka katalog menu lengkap</a>
+      </div>
+      <div class="menu">
+        <div class="tabs" role="tablist" aria-label="Kategori menu">
+          <button role="tab" id="t-a" aria-controls="p-a" aria-selected="true">Kopi & Kopi Susu</button>
+          <button role="tab" id="t-b" aria-controls="p-b" aria-selected="false" tabindex="-1">Non-Coffee & Tea</button>
+          <button role="tab" id="t-c" aria-controls="p-c" aria-selected="false" tabindex="-1">Breakfast, Mains & Pasta</button>
+          <button role="tab" id="t-d" aria-controls="p-d" aria-selected="false" tabindex="-1">Pastry & Snacks</button>
+        </div>
+        <div class="tray">
+          <div role="tabpanel" id="p-a" aria-labelledby="t-a">
+            <p>Mulai dari karakter kopi yang murni hingga racikan susu dengan rasa manis, gurih, dan segar.</p>
+            <ul><li>Espresso</li><li>Americano</li><li>Caffè Latte</li><li>Kopi Susu Gula Aren</li><li>Pistachio Koffie Milk</li><li>Choco Mint Coffee</li><li>Butterscotch Coffee</li><li>Cheezy Coffee</li></ul>
+          </div>
+          <div role="tabpanel" id="p-b" aria-labelledby="t-b" hidden>
+            <p>Untuk hari tanpa kopi, ada latte yang creamy dan teh yang menyegarkan.</p>
+            <ul><li>Ice Matcha Latte</li><li>Chocolate Latte</li><li>Red Velvet Latte</li><li>Lychee Tea</li><li>Lemon Tea</li><li>Iced Tea</li></ul>
+          </div>
+          <div role="tabpanel" id="p-c" aria-labelledby="t-c" hidden>
+            <p>Sarapan, nasi, dan pasta untuk mengisi tenaga sebelum kembali beraktivitas.</p>
+            <ul><li>English Style Breakfast</li><li>American Style Breakfast</li><li>Els Omurice With Butter Rice</li><li>Saikoro Beef Rice Bowl</li><li>Nasi Curry Katsu</li><li>Ayam Kecombrang With Butter Rice</li><li>Aglio Olio Pasta</li><li>Creamy Carbonara Pasta</li></ul>
+          </div>
+          <div role="tabpanel" id="p-d" aria-labelledby="t-d" hidden>
+            <p>Teman ngopi yang pas dinikmati sendiri atau dibagi di tengah meja.</p>
+            <ul><li>Croissant & Pastry Pilihan</li><li>Choco Banana Fritter</li><li>Churros</li><li>Els Platter</li><li>Pok Pok Chicken Bites</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="space visit" id="kunjungi">
+    <div class="wrap reveal">
+      <h2>Sampai bertemu di meja Anda</h2>
+      <address>Jl. Prof. Dr. Suharso No.2, Arcawinangun, Purwokerto Timur, Kabupaten Banyumas, Jawa Tengah</address>
+      <p>Ingin bertanya soal menu atau rencana berkumpul? Kirim pesan lewat WhatsApp, atau langsung ikuti petunjuk arah menuju Els Koffie.</p>
+      <div class="btns">
+        <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Els+Koffie+Jl.+Prof.+Dr.+Suharso+No.2+Arcawinangun+Purwokerto" target="_blank" rel="noopener">Petunjuk arah</a>
+        <a class="btn" href="https://wa.me/[NOMOR_WA_ELSKOFFIE]" target="_blank" rel="noopener">Chat WhatsApp</a>
+        <a class="btn" href="https://www.instagram.com/elskoffie/" target="_blank" rel="noopener">Instagram @elskoffie</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Els Koffie, Arcawinangun, Purwokerto Timur.</div></footer>
+
+<a class="wa" href="https://wa.me/[NOMOR_WA_ELSKOFFIE]" target="_blank" rel="noopener" aria-label="Chat Els Koffie lewat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4a8.5 8.5 0 1 1 3.1 3.1z"/><path d="M9 8c-1 1 0 3 1.800 4.800S14.600 16 16 15l.3-1.300-2.300-1-1 1c-1.200-.5-2.200-1.500-2.700-2.700l1-1-1-2.300z"/></svg>
+</a>
+
+<script>
+document.documentElement.classList.add('js');
+
+document.querySelectorAll('.ph img').forEach(img=>{
+  const fail=()=>img.parentElement.classList.add('fail');
+  img.addEventListener('error',fail);
+  if(img.complete&&!img.naturalWidth)fail();
+});
+
+const bar=document.getElementById('progress');
+const progress=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+};
+addEventListener('scroll',progress,{passive:true});
+addEventListener('resize',progress);
+progress();
+
+const reveals=document.querySelectorAll('.reveal');
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}
+  }),{threshold:.12});
+  reveals.forEach(el=>io.observe(el));
+}else reveals.forEach(el=>el.classList.add('show'));
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function select(tab){
+  tabs.forEach(t=>{
+    const on=t===tab;
+    t.setAttribute('aria-selected',on);
+    t.tabIndex=on?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+  });
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>select(t));
+  t.addEventListener('keydown',e=>{
+    const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(!step)return;
+    e.preventDefault();
+    const next=tabs[(i+step+tabs.length)%tabs.length];
+    select(next);next.focus();
+  });
+});
+</script>
+</body>
+</html>
